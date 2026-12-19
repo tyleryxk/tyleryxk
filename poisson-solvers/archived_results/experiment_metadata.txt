@@ -1,0 +1,29 @@
+Poisson Solver Study
+Julia version: 1.13.4
+Operating system: NT
+CPU: arrowlake-s
+Logical CPU count: 24
+Julia threads: 1
+BLAS threads: 1
+RAM bytes: 33752997888
+Common grids: [7, 15, 31, 63, 127]
+Extended grids: [255, 511]
+Residual tolerance: 1.0e-8
+Maximum iterations: 200000
+Timing repetitions: 3
+Random seeds: [20261127, 20261128, 20261129]
+Exact solution: sin(pi*x)^2*sin(pi*y)^2
+Boundary condition: homogeneous Dirichlet
+Discretisation: unscaled five-point matrix
+All iterative solvers start from zero.
+Stopping criterion: norm(b-A*u)/norm(b).
+Timings exclude matrix assembly and plotting.
+Direct solver timing includes factorisation and solve.
+DST timing includes spectral setup and transforms.
+CG uses recursive residuals with final true-residual verification.
+Reported allocations are not peak process memory.
+Factor storage excludes hidden library workspace.
+Factor storage uses library default orderings.
+Empirical exponents are finite-range regression estimates.
+The main manufactured solution is not a general random RHS.
+Random RHS tests are therefore included separately.
