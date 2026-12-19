@@ -62,8 +62,8 @@ def verify_archive():
 if __name__ == "__main__":
     verify_archive()
     for path, key in [
-        (ROOT / "results/research_v2/data.npz", "observations"),
-        (ROOT / "results/research_overnight/untouched_final_data.npz", "final_test"),
+        (ROOT / "results/reference_data/data.npz", "observations"),
+        (ROOT / "results/experiments/untouched_final_data.npz", "final_test"),
     ]:
         if path.exists():
             verify_data(path, key)

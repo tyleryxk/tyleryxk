@@ -38,8 +38,8 @@ Equal substep counts do not equalise function evaluations or computational cost.
 | File | Purpose |
 | --- | --- |
 | [generate_data.py](generate_data.py) | Original reference solver and observation-data generator, extracted from the V2 script |
-| [burgers_overnight.py](burgers_overnight.py) | Final GNN architecture, two-stage training, ten experiment arms and evaluation |
-| [burgers_research_v4.py](burgers_research_v4.py) | Earlier data-only GNN training used to obtain the fixed diagnostic model |
+| [run_experiments.py](run_experiments.py) | Final GNN architecture, two-stage training, ten experiment arms and evaluation |
+| [train_diagnostic_model.py](train_diagnostic_model.py) | Earlier data-only GNN training used to obtain the fixed diagnostic model |
 | [replay_results.py](replay_results.py) | Re-evaluate the supplied trained models |
 | [verify_archive.py](verify_archive.py) | Verify archived statistics, model hashes and regenerated data |
 
@@ -56,7 +56,7 @@ python replay_results.py
 
 The default replay checks all eleven models and re-evaluates one complete IID and one OOD trajectory with the first full-data Euler model. Use `python replay_results.py --all --diagnostic` to evaluate all final trajectories and the full fixed-model diagnostic. Full evaluation can be slow on CPU.
 
-For fresh training, run `python -u burgers_overnight.py`. The driver has a ten-hour time budget checked between training arms and writes new results to `results/`, separate from the historical checkpoints and tables. To retrain the diagnostic model, run `python -u burgers_research_v4.py` before the main driver. Hardware and dependency differences may affect retraining.
+For fresh training, run `python -u run_experiments.py`. The driver has a ten-hour time budget checked between training arms and writes new results to `results/`, separate from the historical checkpoints and tables. To retrain the diagnostic model, run `python -u train_diagnostic_model.py` before the main driver. Hardware and dependency differences may affect retraining.
 
 The original environment used Python 3.12.10, PyTorch 2.15.0, NumPy 2.5.5 and Matplotlib 3.11.2. The requirements list the versions used for the CPU verification of this organised archive. The archive checks confirmed byte-for-byte equality of all regenerated data arrays and all eleven original checkpoint hashes. A CPU replay of one complete IID and one OOD trajectory from the first Euler model gave errors of 15.5188% and 25.4102%, compared with 15.6256% and 25.4095% in the original records. These are close but not bitwise identical; the replay tolerance is configurable (0.5 percentage points by default). The complete original training runs have not been repeated.
 

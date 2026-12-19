@@ -25,9 +25,9 @@ def main():
         parser.error("--tolerance must be nonnegative")
 
     verify_archive()
-    verify_data(ROOT / "results/research_v2/data.npz", "observations")
+    verify_data(ROOT / "results/reference_data/data.npz", "observations")
 
-    import burgers_overnight as experiment
+    import run_experiments as experiment
 
     archive = json.loads((ROOT / "archived_results/summary.json").read_text())
     checkpoints = ROOT / "checkpoints"
@@ -48,7 +48,7 @@ def main():
     print("PASS: all eleven checkpoint state dicts load and produce finite 64x64 outputs.")
 
     iid, ood = experiment.generate_final_reference()
-    verify_data(ROOT / "results/research_overnight/untouched_final_data.npz", "final_test")
+    verify_data(ROOT / "results/experiments/untouched_final_data.npz", "final_test")
     splits = {"iid": experiment.as_tensor(iid), "ood": experiment.as_tensor(ood)}
 
     # By default replay one complete IID/OOD trajectory from the first Euler model.

@@ -38,8 +38,8 @@ USE_GRADIENT_CHECKPOINT = True
 CPU_THREADS = 4
 
 ROOT = Path(__file__).resolve().parent
-DATA_PATH = ROOT / "results" / "research_v2" / "data.npz"
-OUT = ROOT / "results" / "research_v4"
+DATA_PATH = ROOT / "results" / "reference_data" / "data.npz"
+OUT = ROOT / "results" / "diagnostic_model"
 OUT.mkdir(parents=True, exist_ok=True)
 
 random.seed(SEED)

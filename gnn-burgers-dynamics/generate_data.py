@@ -196,5 +196,5 @@ def generate_dataset(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results" / "research_v2" / "data.npz")
+                        default=ROOT / "results" / "reference_data" / "data.npz")
     generate_dataset(parser.parse_args().output)

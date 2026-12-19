@@ -1,10 +1,10 @@
-"""Overnight reproducible experiment for unknown-dynamics GNN (no PDE in model).
+"""Reproducible continuous-time GNN experiments for Burgers dynamics.
 
-Usage: python -u burgers_overnight.py
+Usage: python -u run_experiments.py
 Dependencies: numpy, torch, matplotlib (existing V4 environment).
 
-Input: results/research_v2/data.npz, optionally results/research_v4/best_rollout.pt.
-Output: results/research_overnight/*, including auto-generated REPORT.md.
+Input: results/reference_data/data.npz, optionally results/diagnostic_model/best_rollout.pt.
+Output: results/experiments/*, including auto-generated REPORT.md.
 
 IMPORTANT: simulator RHS is used ONLY to generate NEW, untouched final test data.
 Model and training consume observed states only, never simulator gradients or RHS.
@@ -48,11 +48,11 @@ FINAL_EVALUATION_SUBSTEPS = 20
 RUN_FINAL_OOD = True
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT/'results'/'research_v2'/'data.npz'
-V4_CHECKPOINT = ROOT/'results'/'research_v4'/'best_rollout.pt'
+DATA = ROOT/'results'/'reference_data'/'data.npz'
+V4_CHECKPOINT = ROOT/'results'/'diagnostic_model'/'best_rollout.pt'
 if not V4_CHECKPOINT.is_file():
     V4_CHECKPOINT = ROOT/'checkpoints'/'v4_diagnostic.pt'
-OUT = ROOT/'results'/'research_overnight'
+OUT = ROOT/'results'/'experiments'
 OUT.mkdir(parents=True, exist_ok=True)
 CKPTS = OUT/'checkpoints'; CKPTS.mkdir(exist_ok=True)
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -61,7 +61,7 @@ CLOCK = time.monotonic()
 
 def elapsed(): return (time.monotonic()-CLOCK)/3600
 
-def log(*args): print('[overnight %5.2fh]' % elapsed(), *args, flush=True)
+def log(*args): print('[experiment %5.2fh]' % elapsed(), *args, flush=True)
 
 def atomic_json(path, obj):
     tmp = path.with_suffix('.tmp')
@@ -78,7 +78,7 @@ def save(): atomic_json(STATE_FILE,state)
 
 def key(seed,count,method):return f's{seed}_n{count}_{method}'
 
-if not DATA.is_file():raise FileNotFoundError(f'Expected existing V2 dataset: {DATA}')
+if not DATA.is_file():raise FileNotFoundError(f'Expected reference dataset: {DATA}')
 with np.load(DATA,allow_pickle=False) as f:
     train_np=f['train'].astype(np.float32).copy()
     val_np=f['val'].astype(np.float32).copy()
@@ -448,7 +448,7 @@ def make_report():
             ax.grid(alpha=.3);ax.legend();fig.tight_layout()
             fig.savefig(OUT/('final_'+split+'_rollout.png'),dpi=170)
         plt.close(fig)
-    lines=['# Overnight GNN experiment — automatically generated results', '',
+    lines=['# Burgers GNN experiment — automatically generated results', '',
            '**Status:** finished with results available below; inspect failures and incomplete arms before publication.', '',
            '## Study design',
            '- A pure observational GNN learns time derivatives from 64×64 velocity fields. ',
@@ -501,7 +501,7 @@ def make_report():
 
 
 def main():
-    log('Starting on',DEVICE,'| V2 data valid | 64x64 |',sum(p.numel() for p in DynamicsGNN().parameters()),'params')
+    log('Starting on',DEVICE,'| reference data valid | 64x64 |',sum(p.numel() for p in DynamicsGNN().parameters()),'params')
     log('Existing V4 model:',V4_CHECKPOINT,'exists=',V4_CHECKPOINT.exists())
     diagnostic()
     arms=[(seed,24,m) for seed in SEEDS for m in METHODS]
