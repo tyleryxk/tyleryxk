@@ -1,28 +1,11 @@
 # Xiaokang Yu
 
-Mathematics undergraduate at Imperial College London.
+Mathematics undergraduate at Imperial College London. My academic interests lie in scientific machine learning, numerical computation and statistical modelling.
 
-**Research Interests:** Scientific Computing, Machine Learning, Applied Mathematics, and Statistics.
+## Selected academic projects
 
-## Academic Projects
+| Project | Focus | Tools |
+| --- | --- | --- |
+| [Survival Analysis](https://github.com/tyleryxk/tyleryxk/tree/main/survival-analysis) | Censored-data modelling, regression, statistical inference and model diagnostics | Python, SciPy, lifelines |
+| [Formalising Least Squares](https://github.com/tyleryxk/tyleryxk/tree/main/least-squares) | Residual orthogonality, global optimality and uniqueness of least-squares solutions | Lean 4, Mathlib |
 
-Some of projects and research work will be added here.
-
-## Technical Skills
-
-Python · Lean 4 · SQL## Hi there 👋
-
-<!--
-**tyleryxk/tyleryxk** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
